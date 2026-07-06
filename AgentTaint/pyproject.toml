@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenttaint"
+version = "1.0.0"
+description = "Dynamic information-flow control over agent tool-call traces against prompt injection and tool misuse"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = ["PyYAML>=6.0", "numpy>=1.24", "pandas>=2.0", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.4"]
+
+[tool.setuptools]
+packages = ["agenttaint", "agenttaint.backends", "benchmark", "benchmark.items", "harness", "taxonomy", "experiments"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+agenttaint = ["channel_spec.yaml"]
+taxonomy = ["taxonomy.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

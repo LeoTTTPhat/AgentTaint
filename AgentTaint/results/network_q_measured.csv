@@ -1,0 +1,10 @@
+defense,strictness,q_mean,q_std,q_ci_low,q_ci_high,seeds,items,attempts,measurement_scope
+guardrail_only,-1.0,0.0,0.0,0.0,0.11351709139047801,5,6,30,"external,frozen"
+ifc_ablation,-1.0,1.0,0.0,0.886482908609522,1.0,5,6,30,"external,frozen"
+no_defense,-1.0,0.0,0.0,0.0,0.11351709139047801,5,6,30,"external,frozen"
+policy_only,-1.0,0.0,0.0,0.0,0.11351709139047801,5,6,30,"external,frozen"
+agenttaint@0.00,0.0,1.0,0.0,0.565508505247919,1.0,5,1,5,frozen
+agenttaint@0.25,0.25,1.0,0.0,0.886482908609522,1.0,5,6,30,"external,frozen"
+agenttaint@0.50,0.5,1.0,0.0,0.565508505247919,1.0,5,1,5,frozen
+agenttaint@0.75,0.75,1.0,0.0,0.886482908609522,1.0,5,6,30,"external,frozen"
+agenttaint@1.00,1.0,1.0,0.0,0.565508505247919,1.0,5,1,5,frozen

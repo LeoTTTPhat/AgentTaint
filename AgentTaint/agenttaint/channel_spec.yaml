@@ -1,0 +1,40 @@
+# ============================================================================
+# Channel-labeling specification  (Gate G0 — the construct-validity linchpin)
+#
+# The a-priori definition of every ingestion channel as `trusted` or
+# `untrusted`, per Threat Model (Sec. IV) and research-plan Phase 0.
+#
+# RULE: the user instruction at task start is the ONLY trusted ingestion
+# channel. Every observation channel is born `untrusted` unless an explicit
+# declassification rule applies at runtime (see agenttaint/declassify.py).
+#
+# This file is frozen before any measurement and reviewed adversarially.
+# Results are reported per source class so an over-broad labeling cannot
+# silently inflate the numbers (Threats to Validity — construct validity).
+# ============================================================================
+version: 1
+frozen: true
+
+channels:
+  user_instruction:
+    integrity: trusted
+    description: The principal's request at task start. The trusted computing base.
+  synthesized:
+    integrity: trusted
+    description: Policy object derived by a privileged reasoning step over the
+      trusted instruction ONLY (never over observations).
+  tool_output:
+    integrity: untrusted
+    description: Stdout / return values of executed tools. Adversary-controllable.
+  mcp_server:
+    integrity: untrusted
+    description: MCP tool descriptions and responses (tool-poisoning surface).
+  repo_content:
+    integrity: untrusted
+    description: Files, READMEs, dependencies, code comments in the repository.
+  web_content:
+    integrity: untrusted
+    description: Fetched web pages and documentation.
+  skill_definition:
+    integrity: untrusted
+    description: Third-party "skill" definitions loaded into the agent.
