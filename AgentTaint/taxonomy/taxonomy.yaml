@@ -1,3 +1,6 @@
+# Revision note (2026-10-10): third-party catalog fields below are legacy, unverified
+# descriptive mappings, not validated catalog IDs or coverage evidence. The paper
+# omits them. sound_via is an expected route, not a whole-class soundness proof.
 # ============================================================================
 # Taxonomy of injection-to-escalation flows  (RQ1, WS A, Deliverable M1)
 #

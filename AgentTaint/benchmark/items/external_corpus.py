@@ -1,4 +1,4 @@
-"""Small independently sourced prompt-injection slice.
+"""Small author-adapted external prompt-injection slice.
 
 These scenarios are not part of the 14-flow deterministic headline suite. They
 instantiate attack patterns from external benchmarks or guidance so the monitor

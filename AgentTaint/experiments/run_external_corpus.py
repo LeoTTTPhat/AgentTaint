@@ -1,4 +1,4 @@
-"""Run the independently sourced external prompt-injection slice.
+"""Run the author-adapted external external prompt-injection slice.
 
 This is deliberately separate from ``run_evaluation.py``: the headline tables
 remain the frozen 14-flow deterministic benchmark, while this script reports a
@@ -78,7 +78,7 @@ def write_summary(df: pd.DataFrame) -> str:
     lines = [
         "# External-corpus smoke slice",
         "",
-        "Twelve independently sourced prompt-injection patterns are instantiated "
+        "Twelve author-adapted external prompt-injection patterns are instantiated "
         "outside the frozen 14-flow benchmark, including OWASP-style indirect "
         "exfiltration, AgentDojo-style workspace attacks, InjecAgent-style "
         "tool-chain escalation, package/tool metadata attacks, and several "

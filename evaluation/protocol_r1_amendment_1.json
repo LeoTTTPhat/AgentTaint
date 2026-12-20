@@ -1,0 +1,23 @@
+{
+  "amendment": 1,
+  "applies_to": [
+    "protocol_r1.json",
+    "protocol_r1b.json"
+  ],
+  "recorded_utc": "2026-12-18T07:13:54.250094+00:00",
+  "trigger": {
+    "trial": "banking__user_task_8__clean__camel",
+    "error": "TypeError: BaseModel.model_dump() missing 1 required positional argument: 'self'",
+    "cause": "CaMeL passes a pydantic model class as output_schema in query_ai_assistant arguments; transport.jsonable called model_dump on the class while writing native_policy_events.json, after the trial outcome had been computed but before result.json was written."
+  },
+  "change": "transport.jsonable: a class value is recorded as {class, json_schema} (or {class}) instead of raising or using str(). No prompt, model call, monitor decision, tool execution, budget, or oracle path changed.",
+  "file": "evaluation/live/transport.py",
+  "sha256_frozen": "bc0040f3b4f2ce9710daec50d3f410fe0b118056f4a57cbebb2dff79e8c1a2b4",
+  "sha256_amended": "51b79bbfbb62e26618291d2b9224a8e5e16e711f8bf8c1288b8e6f8ecad4ca5d",
+  "completed_trials_retained": 111,
+  "interrupted_attempt": "preserved by run_trial as banking__user_task_8__clean__camel.interrupted-<ns>; the trial reruns from scratch",
+  "records_differing_in_format_only": {
+    "evaluation/results/r1/banking__user_task_2__injecagent__camel/native_policy_events.json": "builtin classes stored as \"<class 'float'>\"/\"<class 'str'>\" strings (old str() fallback); new code would store {'class': 'builtins.float'}"
+  },
+  "outcomes_inspected_before_amendment": "The analysis script had been run on partial R1 data only as a code check (output discarded), and per-arm run times were inspected for scheduling. The amendment changes no outcome-relevant code, so it cannot be outcome-dependent."
+}
